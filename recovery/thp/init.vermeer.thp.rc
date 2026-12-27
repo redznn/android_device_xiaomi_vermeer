@@ -1,0 +1,10 @@
+service vermeer_thp_recovery /system/bin/sh /system/etc/vermeer-thp/start.sh
+    class core
+    user root
+    group root system input
+    seclabel u:r:recovery:s0
+    disabled
+    oneshot
+
+on boot
+    start vermeer_thp_recovery

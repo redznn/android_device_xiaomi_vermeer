@@ -1279,6 +1279,12 @@ vendor/etc/thermald-devices.conf
 odm/firmware/goodix_cfg_group_vermeer.bin
 odm/firmware/goodix_firmware_vermeer.bin
 
+# Touch (recovery)
+odm/firmware/vermeer_thp_config.ini:recovery/root/system/etc/vermeer-thp/vermeer_thp_config.ini;MAKE_COPY_RULE_ONLY
+odm/lib64/libtensorflowlite_touch_c.so:recovery/root/system/etc/vermeer-thp/libtensorflowlite_touch_c.so;MAKE_COPY_RULE_ONLY
+odm/lib64/libtouchreport.so:recovery/root/system/etc/vermeer-thp/libtouchreport.so;MAKE_COPY_RULE_ONLY
+odm/lib64/libtouchsensor.so:recovery/root/system/etc/vermeer-thp/libtouchsensor.so;MAKE_COPY_RULE_ONLY
+
 # Vibrator firmware
 odm/firmware/0_click_P_RTP.bin:vendor/etc/vibrator/effect_0.bin
 odm/firmware/1_doubelClick_P_RTP.bin:vendor/etc/vibrator/effect_1.bin

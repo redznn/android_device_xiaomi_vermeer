@@ -4,6 +4,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+import re
+
 import extract_utils.tools
 
 
@@ -40,7 +42,37 @@ lib_fixups: lib_fixups_user_type = {
 
 sensor_simbol = b'_ZN13DisplayConfig10ClientImpl4InitENSt3__112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEPNS_14ConfigCallbackE\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
 
+
+def thp_recovery_fixup(paths):
+    fixup = blob_fixup()
+    for source, target in paths.items():
+        source = source.encode() + b'\0'
+        target = target.encode() + b'\0'
+        assert len(target) <= len(source)
+        fixup.binary_regex_replace(re.escape(source), target.ljust(len(source), b'\0'))
+    return fixup
+
 blob_fixups: blob_fixups_user_type = {
+    'recovery/root/system/etc/vermeer-thp/libtouchreport.so': thp_recovery_fixup({
+        '/odm/firmware/%s': '/tmp/vthp/%s',
+        '/vendor/firmware/%s': '/tmp/vthp/%s',
+        '/odm/firmware/goodix_normalize.csv': '/tmp/vthp/goodix_normalize.csv',
+        '/vendor/firmware/goodix_normalize.csv': '/tmp/vthp/goodix_normalize.csv',
+        '/odm/firmware/goodix_normalize_1.csv': '/tmp/vthp/goodix_normalize_1.csv',
+        '/vendor/firmware/goodix_normalize_1.csv': '/tmp/vthp/goodix_normalize_1.csv',
+        '/data/vendor/touch/': '/tmp/vthp/logs/',
+        ' /data/vendor/touch/': ' /tmp/vthp/logs/',
+        '/data/vendor/bsplog/touch': '/tmp/vthp/logs',
+        '/data/vendor/touch/raw.dat': '/tmp/vthp/logs/raw.dat',
+        '/data/vendor/touch/raw_new.dat': '/tmp/vthp/logs/raw_new.dat',
+        '/data/vendor/touch/raw_old.dat': '/tmp/vthp/logs/raw_old.dat',
+        '/data/vendor/touch/diff.dat': '/tmp/vthp/logs/diff.dat',
+    }),
+    'recovery/root/system/etc/vermeer-thp/libtouchsensor.so': thp_recovery_fixup({
+        '/odm/firmware/film_model.tflite': '/tmp/vthp/film_model.tflite',
+        '/odm/firmware/water_check.tflite': '/tmp/vthp/water_check.tflite',
+        '/odm/firmware/glove_model.tflite': '/tmp/vthp/glove_model.tflite',
+    }),
     ('odm/etc/camera/enhance_motiontuning.xml',
      'odm/etc/camera/night_motiontuning.xml',
      'odm/etc/camera/motiontuning.xml'): blob_fixup()

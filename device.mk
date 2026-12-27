@@ -28,6 +28,10 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/init/init.vermeer.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.vermeer.rc
 
+# Recovery THP
+PRODUCT_PACKAGES += \
+    vermeer_thp_recovery
+
 # Overlay
 PRODUCT_PACKAGES += \
     ApertureResVermeer \

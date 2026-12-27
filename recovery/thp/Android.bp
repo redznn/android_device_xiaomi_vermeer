@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: Apache-2.0
+
+cc_binary {
+    name: "vermeer_thp_recovery",
+    recovery: true,
+    compile_multilib: "64",
+    srcs: ["thp-recovery.c"],
+    shared_libs: [
+        "libdl",
+        "liblog",
+        "libm",
+    ],
+    ldflags: ["-Wl,--export-dynamic-symbol=__android_log_print"],
+    init_rc: ["init.vermeer.thp.rc"],
+    required: ["vermeer_thp_recovery_start"],
+}
+
+prebuilt_etc {
+    name: "vermeer_thp_recovery_start",
+    recovery: true,
+    src: "start.sh",
+    filename_from_src: true,
+    sub_dir: "vermeer-thp",
+}
